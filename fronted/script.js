@@ -7,14 +7,19 @@
 
 // ===== BACKEND SETTINGS =====
 
+
 const API_BASE = (() => {
   const host = window.location.hostname;
+
   if (host === "localhost" || host === "127.0.0.1") {
     return "http://127.0.0.1:8000";
   }
-  return `http://${host}:8000`;
+
+  return "https://autoprice-ai-backend.onrender.com";
 })();
+
 const PREDICT_PATH = "/predict";
+
 
 
 // Current year
