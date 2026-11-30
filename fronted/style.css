@@ -1,0 +1,4223 @@
+
+/* =========================================
+   AUTOPRICE AI - LUXURY DARK THEME
+========================================= */
+
+:root {
+    --red: #ed101b;
+    --red-dark: #8f080e;
+    --red-glow: rgba(237, 16, 27, 0.35);
+    --bg: #030303;
+    --surface: #090909;
+    --surface-light: #111111;
+    --line: #292929;
+    --text: #ffffff;
+    --muted: #b5b5b5;
+
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "DM Sans", system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+main {
+    max-width: 1672px;
+    margin: auto;
+}
+
+h1,
+h2,
+.logo,
+.footer-logo {
+    font-family: var(--serif);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.nav {
+    position: relative;
+    z-index: 10;
+
+    max-width: 1596px;
+    width: calc(100% - 76px);
+    height: 68px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+
+    border-bottom: 1px solid #454545;
+    background: #030303;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 29px;
+    padding-left: 20px;
+    white-space: nowrap;
+}
+
+.logo svg {
+    width: 96px;
+    height: 36px;
+}
+
+.logo b,
+.footer-logo b {
+    color: var(--red);
+}
+
+.tagline {
+    margin-left: 38px;
+    padding-left: 30px;
+
+    border-left: 1px solid #777;
+
+    font-size: 17px;
+    line-height: 32px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 48px;
+
+    padding-right: 18px;
+}
+
+.nav-links a {
+    position: relative;
+
+    font-size: 17px;
+    color: #ddd;
+
+    padding: 23px 5px 19px;
+
+    transition: color .3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #fff;
+}
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+
+    width: 0;
+    height: 3px;
+
+    background: var(--red);
+
+    transition: width .3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   HERO SECTION - FULL-WIDTH IMAGE BLEND
+   Banner image fills the entire hero section
+========================================= */
+
+.hero {
+    min-height: clamp(340px, 25vw, 430px);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background-color: #050505;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(3, 3, 4, .18) 0%,
+            rgba(3, 3, 4, .08) 35%,
+            rgba(3, 3, 4, 0) 68%,
+            rgba(3, 3, 4, .12) 100%
+        ),
+        url("images/hero_car.png");
+    background-repeat: no-repeat;
+    background-position: center 56%;
+    background-size: cover;
+
+    border-bottom: 1px solid rgba(150, 150, 150, .24);
+    box-shadow:
+        inset 0 -1px 0 rgba(255, 255, 255, .035),
+        0 12px 28px rgba(0, 0, 0, .22);
+}
+
+/* Remove old overlay layers that created a separate dark/grey block */
+.hero::before {
+    content: none !important;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18%;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 0, 0, .12) 58%,
+        rgba(0, 0, 0, .34) 100%
+    );
+    pointer-events: none;
+}
+
+/* Keep the HTML headline above the background image */
+.hero-text {
+    position: relative;
+    z-index: 3;
+    width: 48%;
+    padding: 25px 0 30px 52px;
+    animation: heroTextEnter 1s ease both;
+}
+
+.dash {
+    display: block;
+    width: 82px;
+    height: 7px;
+    background: var(--red);
+    margin-bottom: 12px;
+    border-radius: 2px;
+    box-shadow: 0 0 15px var(--red-glow);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+}
+
+.hero-text p {
+    font-size: 20px;
+    color: #c5c5c5;
+    margin-top: 12px;
+}
+
+/* If old image elements are still present, hide them to avoid a duplicate car */
+.hero-visual,
+.hero-light,
+.hero-car,
+.car-reflection {
+    display: none !important;
+}
+
+/* =========================================
+   END HERO SECTION
+========================================= */
+
+/* =========================================
+   VEHICLE DETAILS CARD
+========================================= */
+
+.card {
+    position: relative;
+
+    margin: 5px 36px 24px;
+
+    padding: 14px 30px 22px;
+
+    background: #070707;
+
+    border: 1px solid #272727;
+    border-radius: 13px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+}
+
+.head {
+    display: flex;
+    align-items: center;
+
+    gap: 28px;
+
+    margin-bottom: 16px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-heading .dash {
+    width: 35px;
+    height: 6px;
+    margin: 0;
+}
+
+h2 {
+    font-size: 34px;
+    white-space: nowrap;
+}
+
+.head p {
+    border-left: 1px solid #555;
+
+    padding-left: 28px;
+
+    color: #c4c4c4;
+    font-size: 15px;
+    line-height: 28px;
+}
+
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 12px 34px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field label {
+    display: block;
+
+    font-weight: 600;
+    font-size: 14px;
+
+    color: #e8e8e8;
+
+    margin-bottom: 5px;
+}
+
+.field label em {
+    color: var(--red);
+    font-style: normal;
+}
+
+.field select,
+.field input {
+    width: 100%;
+    height: 35px;
+
+    background: #080808;
+    color: #fff;
+
+    border: 1px solid #515151;
+    border-radius: 7px;
+
+    padding: 0 13px;
+
+    font-size: 14px;
+
+    color-scheme: dark;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.field select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+
+    padding-right: 32px;
+}
+
+.field select:hover,
+.field input:hover {
+    border-color: #888;
+}
+
+.field select:focus,
+.field input:focus {
+    outline: none;
+
+    border-color: var(--red);
+
+    box-shadow: 0 0 0 3px rgba(237, 16, 27, .13);
+
+    background-color: #101010;
+}
+
+
+/* =========================================
+   ESTIMATE BUTTON
+========================================= */
+
+.form-actions {
+    margin-top: 17px;
+}
+
+#submit {
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    width: 285px;
+    max-width: 100%;
+    height: 49px;
+
+    margin: 0;
+
+    border: 1px solid #ff252e;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        110deg,
+        #bd000b,
+        #f01822,
+        #bd000b
+    );
+
+    color: #fff;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(237, 16, 27, .12);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        filter .3s ease;
+}
+
+#submit::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .25),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+
+    transition: left .65s ease;
+}
+
+#submit:hover::before {
+    left: 150%;
+}
+
+#submit:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 28px rgba(237, 16, 27, .3);
+
+    filter: brightness(1.12);
+}
+
+#submit:active {
+    transform: scale(.98);
+}
+
+#submit:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.button-arrow {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.error {
+    color: #ff7077;
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.error:empty {
+    display: none;
+}
+
+
+/* =========================================
+   VALUATION RESULT CONTAINER
+========================================= */
+
+.result {
+    position: relative;
+
+    margin: 0 36px 30px;
+
+    padding: 13px 12px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.65fr
+        1.85fr
+        1.45fr
+        .9fr
+        1.2fr
+        1.55fr;
+
+    align-items: center;
+
+    gap: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            #090707,
+            #120708 45%,
+            #080808
+        );
+
+    border: 1px solid #a20b12;
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 18px rgba(237, 16, 27, .12),
+        inset 0 0 25px rgba(237, 16, 27, .035);
+}
+
+.result > div {
+    min-width: 0;
+
+    min-height: 90px;
+
+    padding: 9px 17px;
+
+    border-left: 1px solid #444;
+}
+
+.result > .intro {
+    border-left: 0;
+    padding-left: 10px;
+}
+
+.intro p {
+    max-width: 260px;
+
+    padding-left: 48px;
+    margin-top: 8px;
+
+    color: #aaa;
+
+    font-size: 13px;
+    line-height: 19px;
+}
+
+.intro h2 {
+    font-size: 29px;
+}
+
+
+/* =========================================
+   PREDICTED PRICE SPECIAL CARD
+========================================= */
+
+.price-card {
+    position: relative;
+
+    min-height: 125px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 13px 25px !important;
+
+    border: 1px solid #ff313a !important;
+
+    background:
+        linear-gradient(
+            130deg,
+            #3e070a,
+            #a80b13 48%,
+            #450609
+        );
+
+    box-shadow:
+        0 0 18px rgba(237, 16, 27, .23),
+        inset 0 0 20px rgba(255, 30, 30, .1);
+
+    transform: skewX(-9deg);
+
+    overflow: hidden;
+}
+
+/* Content stays visually straight */
+
+.price-card > * {
+    transform: skewX(9deg);
+}
+
+.price-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: -60%;
+    left: -100%;
+
+    width: 55%;
+    height: 220%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .12),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    animation: priceShine 6s ease-in-out infinite;
+}
+
+.price-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 7px;
+}
+
+.price-card-top svg {
+    width: 21px;
+    height: 21px;
+
+    color: #fff;
+}
+
+.price-card label {
+    display: block;
+
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    letter-spacing: .6px;
+
+    margin: 0;
+}
+
+.result .price-card .big {
+    display: block;
+
+    font-family: var(--serif);
+
+    font-size: clamp(27px, 2.8vw, 43px);
+    font-weight: 700;
+
+    color: #fff;
+
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+}
+
+.price-caption {
+    color: #f3bfc1;
+    font-size: 10px;
+    letter-spacing: .5px;
+    margin-top: 2px;
+}
+
+
+/* =========================================
+   OTHER RESULT METRICS
+========================================= */
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.metric-icon {
+    width: 30px;
+    height: 30px;
+
+    margin-bottom: 7px;
+
+    color: #ff343d;
+
+    filter: drop-shadow(0 0 5px rgba(237, 16, 27, .2));
+}
+
+.metric-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.result label {
+    display: block;
+
+    color: #d1d1d1;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: .4px;
+
+    margin-bottom: 8px;
+}
+
+.result .metric strong {
+    font-family: var(--serif);
+
+    font-size: 24px;
+    font-weight: 600;
+
+    color: #fff;
+
+    white-space: normal;
+}
+
+.result .range-metric .mid {
+    font-size: clamp(15px, 1.4vw, 21px);
+    white-space: nowrap;
+}
+
+.result small {
+    color: #aaa;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   PRICE FAIRNESS
+========================================= */
+
+.fairness-details .pill {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border: 1px solid #777;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    color: #ddd;
+
+    white-space: normal;
+}
+
+.pill.above {
+    color: #ff555d;
+    border-color: #d81720;
+    background: rgba(237, 16, 27, .08);
+}
+
+.pill.fair {
+    color: #51d99b;
+    border-color: #24885d;
+    background: rgba(45, 190, 125, .08);
+}
+
+.pill.below {
+    color: #65baff;
+    border-color: #2878ad;
+    background: rgba(50, 140, 220, .08);
+}
+
+.difference-text {
+    margin-top: 9px;
+
+    color: #aaa;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.difference-text strong {
+    display: block;
+
+    margin-top: 3px;
+
+    font-family: var(--sans) !important;
+
+    font-size: 17px !important;
+    font-weight: 800 !important;
+
+    color: #fff;
+}
+
+.difference-text strong.above {
+    color: #ff565e;
+}
+
+.difference-text strong.below {
+    color: #65baff;
+}
+
+.difference-text strong.fair {
+    color: #51d99b;
+}
+
+
+/* =========================================
+   DEMO MESSAGE
+========================================= */
+
+.demo {
+    margin: 0 36px 15px;
+
+    color: #f5c451;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.info {
+    margin: 0 36px;
+
+    padding: 55px 0;
+
+    border-top: 1px solid #292929;
+}
+
+.info-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.info-heading .dash {
+    width: 38px;
+    height: 6px;
+    margin: 0;
+}
+
+.info h2 {
+    font-size: 34px;
+}
+
+.info-subtitle {
+    color: #aaa;
+    margin-top: 12px;
+}
+
+.steps {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+    list-style: none;
+
+    margin-top: 28px;
+}
+
+.steps li {
+    position: relative;
+
+    padding: 25px;
+
+    background: #0b0b0b;
+
+    border: 1px solid #292929;
+    border-radius: 10px;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease;
+}
+
+.steps li:hover {
+    transform: translateY(-5px);
+    border-color: #a30d15;
+}
+
+.step-number {
+    display: block;
+
+    color: var(--red);
+
+    font-size: 27px;
+    font-weight: 800;
+
+    margin-bottom: 15px;
+}
+
+.steps li b {
+    font-size: 18px;
+}
+
+.steps li p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-top: 8px;
+}
+
+.info > p:not(.info-subtitle) {
+    margin-top: 18px;
+
+    color: #aaa;
+
+    max-width: 850px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    border-top: 1px solid #292929;
+
+    padding: 28px 36px;
+
+    text-align: center;
+
+    background: #050505;
+}
+
+.footer-logo {
+    font-size: 22px;
+}
+
+.footer p {
+    color: #999;
+    margin: 7px 0;
+    font-size: 13px;
+}
+
+.footer > span {
+    color: #666;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes carEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(180px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes heroTextEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes lightPulse {
+    from {
+        opacity: .35;
+    }
+
+    to {
+        opacity: .85;
+    }
+}
+
+@keyframes priceShine {
+    0%, 65% {
+        left: -100%;
+    }
+
+    85%, 100% {
+        left: 150%;
+    }
+}
+
+
+/* =========================================
+   SCROLL REVEAL SUPPORT
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+    .info {
+        animation: heroTextEnter .8s ease both;
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .tagline {
+        display: none;
+    }
+
+    .hero-visual {
+        width: 65%;
+    }
+
+    .hero-text {
+        width: 52%;
+        padding-left: 35px;
+    }
+
+    .grid {
+        gap: 12px 20px;
+    }
+
+    .result {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 0;
+    }
+
+    .result > .intro {
+        grid-column: 1 / -1;
+    }
+
+    .result > div {
+        border-left: 1px solid #444;
+    }
+
+    .result > .intro,
+    .result > .price-card {
+        border-left: 0;
+    }
+
+    .price-card {
+        grid-column: span 2;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .nav {
+        width: 100%;
+        height: auto;
+
+        padding: 10px 15px;
+
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 5px;
+
+        background: #050505;
+    }
+
+    .logo {
+        padding: 0;
+        font-size: 24px;
+    }
+
+    .logo svg {
+        width: 75px;
+    }
+
+    .nav-links {
+        width: 100%;
+
+        justify-content: center;
+
+        gap: 28px;
+        padding: 0;
+    }
+
+    .nav-links a {
+        padding: 9px 3px 12px;
+        font-size: 14px;
+    }
+
+    .nav-links a::after {
+        bottom: 4px;
+    }
+
+    .hero {
+        min-height: 370px;
+        align-items: flex-start;
+    }
+
+    .hero-text {
+        width: 100%;
+        padding: 35px 25px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+        max-width: 320px;
+    }
+
+    .hero-visual {
+        top: 100px;
+        right: 0;
+
+        width: 100%;
+        height: 270px;
+
+        opacity: .75;
+    }
+
+    .hero::before {
+        background: linear-gradient(
+            180deg,
+            rgba(3, 3, 3, .1),
+            rgba(3, 3, 3, .25),
+            #030303
+        );
+    }
+
+    .card {
+        margin: 12px;
+        padding: 18px;
+    }
+
+    .head {
+        display: block;
+    }
+
+    .head p {
+        border: 0;
+        padding: 10px 0 0;
+        font-size: 13px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .result {
+        margin: 15px 12px;
+    }
+
+    .info {
+        margin: 0 15px;
+    }
+
+    .demo {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+
+    .hero {
+        min-height: 340px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        line-height: 1.15;
+    }
+
+    .hero-visual {
+        top: 115px;
+        height: 225px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .field select,
+    .field input {
+        height: 42px;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+    .section-heading .dash {
+        width: 25px;
+    }
+
+    h2,
+    .info h2 {
+        font-size: 27px;
+    }
+
+    .result {
+        grid-template-columns: 1fr 1fr;
+        padding: 12px;
+        gap: 12px 0;
+    }
+
+    .result > div {
+        min-height: 95px;
+        padding: 12px 8px;
+    }
+
+    .result > .intro {
+        grid-column: 1 / -1;
+        border: 0;
+    }
+
+    .result > .price-card {
+        grid-column: 1 / -1;
+        border: 1px solid #ff313a !important;
+        margin: 5px 8px;
+    }
+
+    .result .price-card .big {
+        font-size: 36px;
+    }
+
+    .result .metric strong {
+        font-size: 21px;
+    }
+
+    .result .range-metric .mid {
+        font-size: 14px;
+        white-space: normal;
+    }
+
+    .result > .metric:nth-of-type(4),
+    .result > .metric:nth-of-type(5) {
+        border-left: 0;
+    }
+
+    .fairness-details {
+        grid-column: 1 / -1;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        padding: 25px 15px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* Hero banner responsive positioning */
+@media (max-width: 900px) {
+    .hero {
+        min-height: 320px;
+        background-position: 58% center;
+    }
+
+    .hero-text {
+        width: 58%;
+        padding-left: 28px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero {
+        min-height: 300px;
+        background-position: 61% center;
+    }
+
+    .hero-text {
+        width: 78%;
+        padding: 42px 18px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        line-height: 1.08;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+        max-width: 280px;
+    }
+}
+
+
+/* =========================================
+   SEAMLESS HERO -> VEHICLE DETAILS TRANSITION
+   Remove the stacked horizontal divider lines
+========================================= */
+
+.hero {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+}
+
+/* Fade the wet floor image naturally into the page background */
+.hero::after {
+    height: 30% !important;
+    background: linear-gradient(
+        180deg,
+        rgba(5, 5, 5, 0) 0%,
+        rgba(5, 5, 5, .30) 48%,
+        #050505 100%
+    ) !important;
+    filter: none !important;
+}
+
+/* Keep the vehicle card, but remove its top horizontal stroke */
+.card {
+    border-top: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    margin-top: 0 !important;
+    position: relative;
+}
+
+/* Avoid a second line from any card pseudo-element */
+.card::before {
+    content: none !important;
+}
+
+/* The page background and card background should meet cleanly */
+body {
+    background-color: #050505;
+}
+
+
+/* Remove left and right vertical borders */
+.card {
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Keep the card clean and aligned */
+.card {
+    border-radius: 0 0 12px 12px;
+}
+
+
+
+/* Car movement when website opens */
+.hero {
+    animation: heroSceneEnter 1.8s ease-out both;
+    background-position: center, 52% 56%;
+    background-size: cover;
+}
+
+@keyframes heroSceneEnter {
+    from {
+        background-position: center, 65% 56%;
+        opacity: 0.75;
+    }
+    to {
+        background-position: center, 52% 56%;
+        opacity: 1;
+    }
+}
+
+/* Subtle continuous movement */
+.hero {
+    animation:
+        heroSceneEnter 2s ease-out both,
+        heroCruise 14s ease-in-out 2s infinite alternate;
+}
+
+@keyframes heroCruise {
+    from {
+        background-position: center, 52% 56%;
+    }
+    to {
+        background-position: center, 56% 56%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero {
+        animation: none;
+    }
+}
+
+
+
+/* ===== RED SUPERCAR CONTINUOUS MOTION ===== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #050505 !important;
+}
+
+/* Moving cinematic scene */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("images/hero_scene.png");
+    background-repeat: no-repeat;
+    background-size: 110% 100%;
+    background-position: 48% center;
+
+    animation: supercarCruise 12s ease-in-out infinite alternate;
+    will-change: background-position;
+}
+
+/* Keep your existing HTML text stationary */
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes supercarCruise {
+    0% {
+        background-position: 46% center;
+    }
+
+    100% {
+        background-position: 52% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        animation: none;
+    }
+}
+
+
+/* ===== FIX: LOAD RED SUPERCAR IMAGE ===== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #080808 !important;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    background-image: url("images/hero_car.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    animation: carSceneMove 12s ease-in-out infinite alternate;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes carSceneMove {
+    from {
+        background-position: 46% center;
+    }
+    to {
+        background-position: 54% center;
+    }
+}
+
+
+/* FINAL FIX - FORCE HERO IMAGE TO DISPLAY */
+
+.hero {
+    position: relative !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    background: #080808 !important;
+}
+
+.hero::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+
+    background-image: url("./images/hero_car.png") !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center center !important;
+
+    animation: carSceneMove 12s ease-in-out infinite alternate !important;
+}
+
+.hero-text {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+@keyframes carSceneMove {
+    from {
+        background-position: 46% center;
+    }
+    to {
+        background-position: 54% center;
+    }
+}
+
+
+/* =========================================
+   AUTOPRICE AI - FINAL HERO CAR ANIMATION
+========================================= */
+
+.hero {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+    min-height: clamp(340px, 25vw, 430px);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 3, 3, 0.12),
+            rgba(3, 3, 3, 0.02) 65%,
+            rgba(3, 3, 3, 0.10)
+        ),
+        url("./images/hero_background.png") center center / cover no-repeat !important;
+}
+
+/* Disable old conflicting background animations */
+.hero::before {
+    content: none !important;
+}
+
+/* Keep the hero text stationary */
+.hero-text {
+    position: relative !important;
+    z-index: 3 !important;
+    width: 48%;
+}
+
+/* Show the transparent car image */
+.hero-visual {
+    display: block !important;
+    position: absolute !important;
+
+    z-index: 2;
+    right: -3%;
+    bottom: 0;
+
+    width: 72%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Hide unnecessary old light and reflection layers */
+.hero-light,
+.car-reflection {
+    display: none !important;
+}
+
+/* Actual moving car */
+.hero-car {
+    display: block !important;
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: right bottom;
+
+    opacity: 1 !important;
+
+    animation: carSlowDrive 12s ease-in-out infinite alternate;
+
+    will-change: transform;
+}
+
+/* Slow continuous movement */
+@keyframes carSlowDrive {
+    0% {
+        transform: translateX(8%);
+    }
+
+    100% {
+        transform: translateX(-8%);
+    }
+}
+
+/* Mobile adjustment */
+@media (max-width: 900px) {
+    .hero {
+        min-height: 370px;
+    }
+
+    .hero-text {
+        width: 65%;
+    }
+
+    .hero-visual {
+        width: 85%;
+        right: -15%;
+        opacity: 0.9;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero {
+        min-height: 340px;
+    }
+
+    .hero-text {
+        width: 90%;
+    }
+
+    .hero-visual {
+        width: 100%;
+        right: -20%;
+        opacity: 0.65;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-car {
+        animation: none !important;
+    }
+}
+
+
+/* Reduce hero car size */
+@media (min-width: 901px) {
+    .hero-visual {
+        width: 60% !important;
+        height: 88% !important;
+        right: 0 !important;
+        bottom: 0 !important;
+    }
+
+    .hero-car {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: right bottom !important;
+    }
+}
+
+
+
+/* ===== FINAL: LONGER SLOW CAR MOVEMENT ===== */
+
+.hero-visual {
+    overflow: visible !important;
+}
+
+.hero-car {
+    animation: carSlowDrive 14s ease-in-out infinite alternate !important;
+    will-change: transform;
+}
+
+@keyframes carSlowDrive {
+    0% {
+        transform: translateX(12%);
+    }
+
+    100% {
+        transform: translateX(-22%);
+    }
+}
+
+/* Mobile movement */
+@media (max-width: 900px) {
+    .hero-car {
+        animation: carSlowDrive 14s ease-in-out infinite alternate !important;
+    }
+}
+
+
+/* Remove red dash above hero heading */
+.hero .dash {
+    display: none !important;
+}
+
+/* Subtitle word-by-word animation */
+.hero-text p {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    max-width: 100%;
+    animation: subtitleTyping 3.5s steps(48, end) 0.8s forwards;
+}
+
+/* Typing effect */
+@keyframes subtitleTyping {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 560px) {
+    .hero-text p {
+        white-space: normal;
+        animation: none;
+        width: 100%;
+    }
+}
+
+
+
+/* =========================================
+   AUTOPRICE AI - ONE TIME CAR ENTRANCE
+========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 3, 3, 0.10),
+            rgba(3, 3, 3, 0.02) 65%,
+            rgba(3, 3, 3, 0.08)
+        ),
+        url("./images/hero_background.png") center center / cover no-repeat !important;
+}
+
+/* Background remains stationary */
+.hero::before {
+    content: none !important;
+}
+
+/* Hero text stays in its position */
+.hero-text {
+    position: relative;
+    z-index: 3;
+}
+
+/* Car positioning */
+.hero-visual {
+    display: block !important;
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    width: 60%;
+    height: 90%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* Car enters once and stops */
+.hero-car {
+    display: block !important;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: 0;
+
+    .hero-car {
+    animation: carArrive 10s linear 0.3s forwards !important;
+}
+
+    will-change: transform, opacity;
+}
+
+/* Starts farther away and approaches final position */
+@keyframes carArrive {
+    0% {
+        opacity: 0;
+        transform: translateX(22%) scale(0.78);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateX(-2%) scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .hero-visual {
+        width: 75%;
+        height: 80%;
+        right: -5%;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-visual {
+        width: 90%;
+        height: 65%;
+        right: -10%;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hero-car {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+.hero-car {
+    animation: carArrive 10s linear 0.3s 1 normal forwards !important;
+    transition: none !important;
+}
+
+@keyframes carArrive {
+    0% {
+        opacity: 0;
+        transform: translateX(22%) scale(0.78);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes carArrive {
+    0% {
+        opacity: 0;
+        transform: translateX(100%) scale(0.35);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.hero-car {
+    animation: carArrive 4.5s linear 0.3s 1 normal forwards !important;
+    transition: none !important;
+}
+
+
+.price-card {
+    border-right: none !important;
+}
+
+.range-metric {
+    border-left: none !important;
+}
+
+
+/* Elegant Logo Enhancement */
+
+.nav .logo svg {
+    width: 85px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.nav .logo:hover svg {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 5px rgba(237, 38, 56, 0.35));
+}
+
+.nav .logo span {
+    letter-spacing: -0.8px;
+    transition: letter-spacing 0.3s ease;
+}
+
+.nav .logo b {
+    color: #ed4654;
+    text-shadow: 0 0 12px rgba(237, 38, 56, 0.15);
+}
+
+.nav .logo:hover span {
+    letter-spacing: 0;
+}
+
+
+/* Premium Navbar Tagline */
+
+.tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a8a8a8;
+    transition: color 0.3s ease;
+}
+
+.tagline strong {
+    color: #ed4654;
+    font-weight: 700;
+}
+
+.tagline:hover {
+    color: #ffffff;
+}
+
+/* Straight Predicted Price Card */
+
+.price-card {
+    transform: none !important;
+    clip-path: none !important;
+    border-radius: 10px !important;
+    border: 1px solid #ed2638 !important;
+    background: linear-gradient(
+        135deg,
+        #850b12,
+        #50070c
+    ) !important;
+}
+
+/* Remove tilted pseudo elements */
+.price-card::before,
+.price-card::after {
+    transform: none !important;
+    clip-path: none !important;
+}
+
+/* Fix Predicted Price Number Font */
+
+.price-card .big {
+    transform: none !important;
+    font-style: normal !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+}
+
+/* =================================
+   PROFESSIONAL RESULT NUMBERS
+================================= */
+
+.price-card .big,
+.metric .mid,
+.metric strong,
+#wear,
+#score,
+#price-difference {
+    font-family: 'DM Sans', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    transform: none !important;
+    letter-spacing: -0.8px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Predicted Price */
+.price-card .big {
+    font-size: 52px;
+    font-weight: 800 !important;
+}
+
+/* Estimated Range */
+.metric .mid {
+    font-size: 30px;
+}
+
+/* Wear Index and Condition Score */
+#wear,
+#score {
+    font-size: 32px;
+}
+
+/* Price Difference */
+#price-difference {
+    font-size: 25px;
+    font-weight: 800 !important;
+}
+
+/* =================================
+   UNIFIED PROFESSIONAL METRIC VALUES
+================================= */
+
+.range-metric .mid,
+.metric #wear,
+.metric #score {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    letter-spacing: -0.8px !important;
+    line-height: 1.2 !important;
+    transform: none !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Estimated Range: fit both prices on one line */
+.range-metric .mid {
+    white-space: nowrap;
+    font-size: clamp(22px, 2vw, 30px) !important;
+}
+
+/* Consistent alignment */
+.range-metric,
+.metric {
+    text-align: center;
+}
+
+/* =================================
+   FIX RESULT NUMBERS ALIGNMENT
+================================= */
+
+/* Estimated Range */
+.result .range-metric {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.result .range-metric .mid {
+    display: block;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: clamp(17px, 1.5vw, 23px) !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    letter-spacing: -0.8px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Wear Index */
+.result #wear {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    line-height: 1.3;
+}
+
+/* =====================================
+   PROFESSIONAL METRIC ALIGNMENT
+===================================== */
+
+/* Common metric alignment */
+.result .metric {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Common number styling */
+.result #wear,
+.result #score,
+.result .range-metric .mid {
+    font-family: 'DM Sans', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2 !important;
+    letter-spacing: -0.7px !important;
+    transform: none !important;
+    margin-top: 12px;
+}
+
+/* Estimated Range */
+.result .range-metric .mid {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+    font-size: clamp(14px, 1.25vw, 17px) !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* Wear Index */
+.result #wear {
+    font-size: 30px !important;
+}
+
+/* Condition Score */
+.result #score {
+    font-size: 30px !important;
+}
+
+/* Condition Score suffix */
+.result #score + small {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    font-style: normal !important;
+}
+
+/* =====================================
+   PROFESSIONAL METRIC ALIGNMENT
+===================================== */
+
+/* Common metric alignment */
+.result .metric {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Common number styling */
+.result #wear,
+.result #score,
+.result .range-metric .mid {
+    font-family: 'DM Sans', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2 !important;
+    letter-spacing: -0.7px !important;
+    transform: none !important;
+    margin-top: 12px;
+}
+
+/* Estimated Range */
+.result .range-metric .mid {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+    font-size: clamp(14px, 1.25vw, 17px) !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* Wear Index */
+.result #wear {
+    font-size: 30px !important;
+}
+
+/* Condition Score */
+.result #score {
+    font-size: 30px !important;
+}
+
+/* Condition Score suffix */
+.result #score + small {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    font-style: normal !important;
+}
+
+/* Make Predicted Price texts straight */
+
+.price-card-top label,
+.price-card .price-caption {
+    font-style: normal !important;
+    transform: none !important;
+    font-family: 'DM Sans', sans-serif !important;
+    letter-spacing: 0 !important;
+}
+
+.price-card .price-card-top label {
+    font-family: Arial, sans-serif !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    transform: skewX(0deg) rotate(0deg) !important;
+    letter-spacing: 0 !important;
+}
+
+
+/* FINAL FIX: keep the PREDICTED PRICE heading straight.
+   The earlier .price-card > * rule was applying skewX(9deg) to this row. */
+.price-card > .price-card-top {
+    transform: none !important;
+}
+
+.price-card .price-card-top label {
+    transform: none !important;
+    font-style: normal !important;
+}
+
+/* Match Wear Index and Condition Score with Estimated Range */
+
+.result #wear,
+.result #score {
+    font-size: clamp(14px, 1.25vw, 17px) !important;
+}
+
+/* Center Your Valuation section */
+.result > .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 12px !important;
+}
+
+.result > .intro .section-heading {
+    justify-content: center;
+    width: 100%;
+}
+
+.result > .intro p {
+    max-width: 300px;
+    padding-left: 0 !important;
+    margin: 8px auto 0;
+    text-align: center;
+}
+
+
+/* =================================
+   VEHICLE DETAILS - PREMIUM HEADER
+================================= */
+
+#vehicle-details .vehicle-details-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+#vehicle-details .vehicle-details-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#vehicle-details .vehicle-heading-accent {
+    display: block;
+    flex: 0 0 4px;
+    width: 4px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--red, #ed101b);
+    box-shadow: 0 0 12px rgba(237, 16, 27, 0.28);
+}
+
+#vehicle-details .vehicle-details-heading h2 {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+}
+
+#vehicle-details .vehicle-details-head p {
+    border-left: 0;
+    padding-left: 18px;
+    margin: 0;
+    color: #a9a9a9;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 620px;
+}
+
+@media (max-width: 600px) {
+    #vehicle-details .vehicle-details-head {
+        gap: 7px;
+    }
+
+    #vehicle-details .vehicle-heading-accent {
+        height: 30px;
+    }
+
+    #vehicle-details .vehicle-details-heading h2 {
+        font-size: 28px;
+    }
+
+    #vehicle-details .vehicle-details-head p {
+        padding-left: 18px;
+        font-size: 13px;
+    }
+}
+
+#vehicle-details .vehicle-details-head p {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    border-left: 0 !important;
+}
+
+
+/* PREMIUM HERO TITLE */
+
+.hero-title {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.hero-title span {
+    background: linear-gradient(
+        90deg,
+        #38bdf8 0%,
+        #2563eb 50%,
+        #67e8f9 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 2px 12px rgba(56, 189, 248, 0.18));
+}
+
+/* HERO DESCRIPTION */
+
+.hero-text p {
+    color: #c5cbd4;
+}
+
+
+/* HERO DESCRIPTION - PREMIUM SILVER */
+
+.hero .hero-text p {
+    color: #FFFFFF !important;
+    font-weight: 500;
+    text-shadow: none;
+}
+
+/* VEHICLE DETAILS - PREMIUM COLORS */
+
+#vehicle-details .vehicle-details-heading h2 {
+    color: #FFFFFF !important;
+}
+
+#vehicle-details .vehicle-details-head p {
+    color: #C5D0DF !important;
+    font-weight: 500;
+}
+
+/* NAVBAR LINKS - PREMIUM COLORS */
+
+.nav-links a {
+    color: #E2E8F0 !important;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Active Link */
+.nav-links a.active {
+    color: #38BDF8 !important;
+}
+
+/* Hover Effect */
+.nav-links a:hover {
+    color: #67E8F9 !important;
+    text-shadow: 0 0 10px rgba(103, 232, 249, 0.35);
+}
+
+/* YOUR VALUATION - PREMIUM COLORS */
+
+#result .intro .section-heading h2 {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 12px rgba(56, 189, 248, 0.15);
+}
+
+#result .intro p {
+    color: #93C5FD !important;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+/* NAVBAR TAGLINE - PREMIUM DESIGN */
+
+.tagline {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 3px !important;
+    color: #E2E8F0 !important;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.12);
+}
+
+.tagline strong {
+    color: #38BDF8 !important;
+    font-weight: 800 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tagline {
+        font-size: 11px !important;
+        letter-spacing: 1.5px !important;
+    }
+}   
+
+/* HOW IT WORKS - PREMIUM COLOR THEME */
+
+#how .info-heading h2 {
+    color: #FFFFFF !important;
+}
+
+#how .info-subtitle {
+    color: #C5D0DF !important;
+}
+
+#how .step-number {
+    color: #38BDF8 !important;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+#how .steps li b {
+    color: #FFFFFF !important;
+}
+
+#how .steps li p {
+    color: #AEB8C7 !important;
+}
+
+#how .steps li {
+    border-color: #1E293B;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#how .steps li:hover {
+    border-color: #2563EB;
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.10);
+}
+
+/* ABOUT SECTION - PREMIUM COLORS */
+
+#about .info-heading h2 {
+    color: #FFFFFF !important;
+}
+
+#about > p {
+    color: #C5D0DF !important;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* RESULT METRICS - PREMIUM BLUE THEME */
+
+/* Metric Icons */
+.metric-icon svg {
+    color: #38BDF8 !important;
+}
+
+/* Metric Labels */
+.metric label {
+    color: #C5D0DF !important;
+}
+
+/* Metric Values */
+.metric strong {
+    color: #FFFFFF !important;
+}
+
+/* Score out of 100 */
+.metric small {
+    color: #94A3B8 !important;
+}
+
+/* Dividers */
+.metric {
+    border-color: #263449 !important;
+}
+
+/* METRIC LABELS - BRIGHT SILVER */
+
+.metric label {
+    color: #E2E8F0 !important;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================================
+   AUTOPRICE AI - BLUE CYAN BRAND THEME
+   Button + Valuation Card + Navbar
+========================================= */
+
+
+/* 1. ESTIMATE CAR VALUE BUTTON */
+
+#submit {
+    border: 1px solid #38BDF8 !important;
+
+    background: linear-gradient(
+        110deg,
+        #1D4ED8,
+        #2563EB,
+        #0284C7
+    ) !important;
+
+    color: #FFFFFF !important;
+
+    box-shadow: 0 5px 22px rgba(37, 99, 235, 0.22) !important;
+}
+
+#submit:hover {
+    box-shadow: 0 8px 30px rgba(56, 189, 248, 0.35) !important;
+    filter: brightness(1.12);
+}
+
+
+/* 2. PREDICTED PRICE CARD */
+
+.price-card {
+    border: 1px solid #2563EB !important;
+
+    background: linear-gradient(
+        135deg,
+        #102747,
+        #0B1930,
+        #071321
+    ) !important;
+
+    box-shadow:
+        0 0 20px rgba(37, 99, 235, 0.18),
+        inset 0 0 20px rgba(56, 189, 248, 0.05) !important;
+}
+
+.price-card-top svg {
+    color: #67E8F9 !important;
+}
+
+.price-card label {
+    color: #E2E8F0 !important;
+}
+
+.price-card .big {
+    color: #FFFFFF !important;
+}
+
+.price-caption {
+    color: #BAE6FD !important;
+}
+
+
+/* 3. NAVBAR ACTIVE UNDERLINE */
+
+.nav-links a::after {
+    background: #38BDF8 !important;
+}
+
+.nav-links a.active {
+    color: #38BDF8 !important;
+}
+
+.nav-links a:hover {
+    color: #67E8F9 !important;
+}
+
+
+/* NAVBAR ACTIVE HOVER GLOW */
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+
+/* RESTORE ORIGINAL RED PRICE CARD */
+
+.price-card {
+    border: 1px solid #E11D2E !important;
+
+    background: linear-gradient(
+        135deg,
+        #850B12,
+        #62070D,
+        #43060A
+    ) !important;
+
+    box-shadow:
+        0 0 20px rgba(225, 29, 46, 0.15),
+        inset 0 0 20px rgba(255, 255, 255, 0.02) !important;
+}
+
+.price-card-top svg {
+    color: #FFFFFF !important;
+}
+
+.price-card label,
+.price-card .big {
+    color: #FFFFFF !important;
+}
+
+.price-caption {
+    color: #FECACA !important;
+}
+
+/* ESTIMATE BUTTON - MATCH PREDICTED PRICE CARD */
+
+#submit {
+    background: linear-gradient(
+        135deg,
+        #850B12,
+        #62070D,
+        #43060A
+    ) !important;
+
+    border: 1px solid #E11D2E !important;
+    color: #FFFFFF !important;
+
+    box-shadow: 0 0 20px rgba(225, 29, 46, 0.15) !important;
+
+    transition: all 0.3s ease;
+}
+
+#submit:hover {
+    background: linear-gradient(
+        135deg,
+        #A30D18,
+        #850B12,
+        #62070D
+    ) !important;
+
+    box-shadow: 0 0 25px rgba(225, 29, 46, 0.35) !important;
+    transform: translateY(-2px);
+}
+
+/* MOBILE BUTTON RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    #submit {
+        width: 100%;
+        max-width: 100%;
+        min-height: 54px;
+        font-size: 16px;
+        border-radius: 10px;
+    }
+}
+
+
+/* ==========================================
+   AUTOPRICE AI - MOBILE HERO & RESULT FIX
+========================================== */
+
+@media (max-width: 560px) {
+
+    /* 1. HERO SECTION */
+    .hero {
+        min-height: 500px !important;
+        position: relative !important;
+        overflow: hidden !important;
+        background-position: center center !important;
+    }
+
+    /* Hero heading and description */
+    .hero-text {
+        width: 100% !important;
+        padding: 32px 20px 0 !important;
+        position: relative !important;
+        z-index: 3 !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 9vw, 38px) !important;
+        line-height: 1.12 !important;
+        letter-spacing: -1px !important;
+    }
+
+    .hero-text p {
+        width: 100% !important;
+        max-width: 340px !important;
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+        white-space: normal !important;
+    }
+
+    /* Show the complete car */
+    .hero-visual {
+        display: block !important;
+        position: absolute !important;
+        width: 100% !important;
+        height: 230px !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+        z-index: 2 !important;
+    }
+
+    .hero-car {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: center bottom !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        animation: mobileCarEnter 1.2s ease-out both !important;
+    }
+
+    @keyframes mobileCarEnter {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* 2. VALUATION SECTION */
+    .result {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0 !important;
+        padding: 15px !important;
+        margin: 15px 10px 25px !important;
+        border-radius: 14px !important;
+        align-items: stretch !important;
+    }
+
+    /* Valuation heading */
+    .result > .intro {
+        grid-column: 1 / -1 !important;
+        text-align: center !important;
+        padding: 12px 5px 20px !important;
+        min-height: auto !important;
+        border: 0 !important;
+    }
+
+    .result .intro h2 {
+        font-size: 28px !important;
+        white-space: normal !important;
+    }
+
+    .result .intro p {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 8px auto 0 !important;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+    }
+
+
+    /* Predicted Price Card */
+    .result > .price-card {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 145px !important;
+        margin: 0 0 12px !important;
+        padding: 20px !important;
+        transform: none !important;
+        border-radius: 12px !important;
+        border: 1px solid #ff313a !important;
+    }
+
+    .result > .price-card > * {
+        transform: none !important;
+    }
+
+    .result .price-card .big {
+        font-size: clamp(30px, 9vw, 38px) !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    .price-card label {
+        font-size: 13px !important;
+    }
+
+    .price-caption {
+        font-size: 11px !important;
+    }
+
+
+    /* 3. METRIC CARDS */
+    .result > .metric {
+        grid-column: auto !important;
+        min-width: 0 !important;
+        min-height: 130px !important;
+        padding: 18px 5px !important;
+        border: 0 !important;
+        border-top: 1px solid #292929 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    .result .metric-icon {
+        width: 32px !important;
+        height: 32px !important;
+        margin-bottom: 9px !important;
+    }
+
+    .result .metric label {
+        font-size: 10px !important;
+        letter-spacing: 0.3px !important;
+        margin-bottom: 8px !important;
+        line-height: 1.4 !important;
+    }
+
+    .result .metric strong {
+        font-size: 20px !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Estimated Range */
+    .result .range-metric .mid {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* Condition Score */
+    .result .metric small {
+        font-size: 13px !important;
+    }
+
+
+    /* 4. PRICE FAIRNESS */
+    .result > .fairness-details {
+        grid-column: auto !important;
+        min-width: 0 !important;
+        border-left: 0 !important;
+    }
+
+    .fairness-details .pill {
+        font-size: 11px !important;
+        padding: 6px 9px !important;
+    }
+
+    .difference-text {
+        font-size: 11px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .difference-text strong {
+        font-size: 14px !important;
+    }
+
+}
+
+
+/* MOBILE HERO - SHOW COMPLETE CAR */
+
+@media (max-width: 560px) {
+
+    .hero {
+        min-height: 390px !important;
+        overflow: hidden !important;
+    }
+
+    .hero-visual {
+        display: block !important;
+        position: absolute !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+
+        width: 100% !important;
+        height: 62% !important;
+
+        overflow: visible !important;
+        opacity: 1 !important;
+    }
+
+    .hero-car {
+        width: 100% !important;
+        height: 100% !important;
+
+        right: 0 !important;
+        bottom: 0 !important;
+
+        object-fit: contain !important;
+        object-position: center bottom !important;
+
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+
+
+/* =========================================================
+   AUTOPRICE AI - FINAL RESPONSIVE + ANIMATION OVERRIDES
+   Desktop, tablet and mobile
+   ========================================================= */
+
+/* Subtitle must always render as a complete readable sentence. */
+.hero .hero-text p {
+    display: block !important;
+    width: auto !important;
+    max-width: min(100%, 440px) !important;
+    height: auto !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    animation: none !important;
+    opacity: 1 !important;
+    line-height: 1.55 !important;
+}
+
+/* Hero image stage */
+.hero .hero-visual {
+    display: block !important;
+    position: absolute !important;
+    z-index: 2 !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: 62% !important;
+    height: 92% !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+}
+
+/* Car visibly glides across the scene, then returns. */
+.hero .hero-car {
+    display: block !important;
+    position: absolute !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: right bottom !important;
+    opacity: 1 !important;
+    animation: autoPriceCarCruise 8s ease-in-out .25s infinite alternate !important;
+    will-change: transform !important;
+}
+
+@keyframes autoPriceCarCruise {
+    0%   { transform: translateX(10%) translateY(0) !important; }
+    100% { transform: translateX(-7%) translateY(0) !important; }
+}
+
+/* Desktop valuation layout: balanced columns and readable values. */
+@media (min-width: 901px) {
+    #result {
+        grid-template-columns: minmax(190px, 1.25fr) minmax(260px, 1.7fr)
+            repeat(4, minmax(125px, 1fr)) !important;
+        gap: 8px !important;
+        padding: 18px !important;
+    }
+
+    #result > .intro,
+    #result > .price-card,
+    #result > .metric {
+        min-width: 0 !important;
+    }
+
+    #result > .metric {
+        padding: 12px 10px !important;
+        border-left: 1px solid #263449 !important;
+    }
+
+    #result .range-metric .mid {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        font-size: clamp(14px, 1.15vw, 18px) !important;
+    }
+
+    #result .fairness-details .pill {
+        max-width: 100%;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Tablet */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero {
+        min-height: 390px !important;
+    }
+
+    .hero .hero-text {
+        width: 58% !important;
+        padding-left: 30px !important;
+    }
+
+    .hero .hero-visual {
+        width: 72% !important;
+        height: 78% !important;
+        right: -3% !important;
+    }
+
+    #result {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        padding: 16px !important;
+    }
+
+    #result > .intro,
+    #result > .price-card,
+    #result > .fairness-details {
+        grid-column: 1 / -1 !important;
+    }
+
+    #result > .metric {
+        min-width: 0 !important;
+        border: 1px solid #263449 !important;
+        border-radius: 10px;
+        padding: 16px 10px !important;
+    }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+    .hero {
+        min-height: 405px !important;
+        overflow: hidden !important;
+    }
+
+    .hero .hero-text {
+        width: 100% !important;
+        padding: 28px 20px 0 !important;
+        z-index: 3 !important;
+    }
+
+    .hero .hero-title {
+        max-width: 100% !important;
+        font-size: clamp(31px, 8.7vw, 38px) !important;
+        line-height: 1.12 !important;
+        letter-spacing: -1px !important;
+    }
+
+    .hero .hero-text p {
+        width: 100% !important;
+        max-width: 330px !important;
+        margin-top: 12px !important;
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
+    }
+
+    .hero .hero-visual {
+        width: 100% !important;
+        height: 58% !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+    }
+
+    .hero .hero-car {
+        width: 100% !important;
+        height: 100% !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        object-fit: contain !important;
+        object-position: center bottom !important;
+        animation: autoPriceMobileCar 6s ease-in-out .2s infinite alternate !important;
+    }
+
+    @keyframes autoPriceMobileCar {
+        0%   { transform: translateX(5%) scale(.98) !important; }
+        100% { transform: translateX(-5%) scale(1) !important; }
+    }
+
+    /* Valuation card */
+    #result {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin: 14px 10px 24px !important;
+        padding: 14px !important;
+        border-radius: 16px !important;
+        align-items: stretch !important;
+    }
+
+    #result > .intro {
+        grid-column: 1 / -1 !important;
+        min-height: 0 !important;
+        padding: 12px 5px 16px !important;
+        border: 0 !important;
+    }
+
+    #result .intro h2 {
+        font-size: 28px !important;
+        white-space: normal !important;
+    }
+
+    #result .intro p {
+        max-width: 300px !important;
+        margin: 7px auto 0 !important;
+        padding: 0 !important;
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+    }
+
+    #result > .price-card {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 140px !important;
+        margin: 0 0 2px !important;
+        padding: 18px !important;
+        transform: none !important;
+        border-radius: 13px !important;
+    }
+
+    #result > .price-card > * {
+        transform: none !important;
+    }
+
+    #result .price-card .big {
+        font-size: clamp(30px, 8vw, 38px) !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #result > .metric {
+        grid-column: auto !important;
+        min-width: 0 !important;
+        min-height: 132px !important;
+        padding: 15px 7px !important;
+        border: 1px solid #263449 !important;
+        border-radius: 11px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        background: linear-gradient(145deg, rgba(12, 27, 48, .68), rgba(5, 10, 18, .72)) !important;
+    }
+
+    #result .metric-icon {
+        width: 29px !important;
+        height: 29px !important;
+        margin-bottom: 8px !important;
+        color: #38BDF8 !important;
+    }
+
+    #result .metric label {
+        margin-bottom: 7px !important;
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+        letter-spacing: .25px !important;
+        text-align: center !important;
+    }
+
+    #result .metric strong,
+    #result #wear,
+    #result #score {
+        font-size: clamp(17px, 4.6vw, 21px) !important;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere !important;
+        margin-top: 2px !important;
+    }
+
+    #result .range-metric .mid {
+        display: block !important;
+        width: 100% !important;
+        font-size: clamp(11px, 3.2vw, 14px) !important;
+        line-height: 1.45 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+    }
+
+    #result > .fairness-details {
+        grid-column: 1 / -1 !important;
+        min-height: 140px !important;
+    }
+
+    #result .fairness-details .pill {
+        max-width: 100% !important;
+        font-size: 12px !important;
+        padding: 7px 11px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #result .difference-text {
+        font-size: 11px !important;
+        line-height: 1.45 !important;
+    }
+
+    #result .difference-text strong {
+        font-size: 16px !important;
+    }
+}
+
+/* The hero car motion is intentionally retained on desktop and mobile. */
+@media (prefers-reduced-motion: reduce) {
+    .hero .hero-car {
+        animation-duration: 8s !important;
+        animation-iteration-count: infinite !important;
+    }
+}
+
+
+
+/* =========================================================
+   DEFINITIVE CAR MOTION FIX
+   Animate the .car-motion wrapper, not the img itself.
+   This avoids conflicting transform rules on .hero-car.
+   ========================================================= */
+
+.hero .hero-visual .car-motion {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    animation: autoPriceWrapperDrive 7s ease-in-out .2s infinite alternate !important;
+    will-change: transform;
+}
+
+.hero .hero-visual .hero-car {
+    display: block !important;
+    position: absolute !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    /* Keep image itself still; its parent wrapper performs the movement. */
+    animation: none !important;
+}
+
+@keyframes autoPriceWrapperDrive {
+    0% {
+        transform: translateX(18px);
+    }
+    100% {
+        transform: translateX(-18px);
+    }
+}
+
+@media (max-width: 560px) {
+    .hero .hero-visual .car-motion {
+        animation: autoPriceWrapperDriveMobile 6s ease-in-out .2s infinite alternate !important;
+    }
+
+    @keyframes autoPriceWrapperDriveMobile {
+        0% {
+            transform: translateX(10px);
+        }
+        100% {
+            transform: translateX(-10px);
+        }
+    }
+}
+
+
+
+/* =========================================================
+   HERO SUBTITLE - SINGLE LINE TYPEWRITER ON DESKTOP + MOBILE
+   ========================================================= */
+
+.hero .hero-text p {
+    display: block !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    clip-path: inset(0 100% 0 0) !important;
+    animation: autoPriceSubtitleTyping 1.25s steps(53, end) .25s forwards !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+}
+
+/* Reveal the subtitle in quick, character-like steps. */
+@keyframes autoPriceSubtitleTyping {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Keep the entire sentence on one line on narrow phone screens too. */
+@media (max-width: 560px) {
+    .hero .hero-text p {
+        width: max-content !important;
+        max-width: none !important;
+        white-space: nowrap !important;
+        font-size: clamp(9px, 3.15vw, 12px) !important;
+        line-height: 1.4 !important;
+        animation-duration: 1.25s !important;
+        animation-timing-function: steps(53, end) !important;
+    }
+}
+
+/* Medium screens */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero .hero-text p {
+        font-size: clamp(12px, 1.8vw, 15px) !important;
+    }
+}
+
+
+
+/* DESKTOP RESTORE: original-size single-line typewriter subtitle */
+@media (min-width: 901px) {
+    .hero .hero-text p {
+        display: block !important;
+        width: max-content !important;
+        max-width: none !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        font-size: clamp(19px, 1.65vw, 25px) !important;
+        line-height: 1.4 !important;
+        clip-path: inset(0 100% 0 0) !important;
+        animation: autoPriceSubtitleTyping 1.8s steps(53, end) .25s forwards !important;
+    }
+}
+
+/* Keep phone-specific compact single-line sizing unchanged. */
+@media (max-width: 560px) {
+    .hero .hero-text p {
+        font-size: clamp(9px, 3.15vw, 12px) !important;
+        animation: autoPriceSubtitleTyping 1.25s steps(53, end) .25s forwards !important;
+    }
+}
+
+
+
+/* =========================================================
+   HERO SUBTITLE - RESTORE VISIBLE SINGLE-LINE TYPEWRITER
+   Uses width animation (the original working technique).
+   ========================================================= */
+
+.hero .hero-text {
+    position: relative !important;
+    z-index: 5 !important;
+    min-width: 0 !important;
+}
+
+.hero .hero-text p {
+    display: inline-block !important;
+    width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    visibility: visible !important;
+    vertical-align: top !important;
+    animation: autoPriceSubtitleReveal 2.4s steps(53, end) .35s forwards !important;
+}
+
+@keyframes autoPriceSubtitleReveal {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+/* Laptop / desktop: restore the larger subtitle on one line. */
+@media (min-width: 901px) {
+    .hero .hero-text p {
+        font-size: clamp(19px, 1.65vw, 25px) !important;
+        line-height: 1.4 !important;
+        white-space: nowrap !important;
+        animation-duration: 2.4s !important;
+        animation-timing-function: steps(53, end) !important;
+    }
+}
+
+/* Mobile: keep the compact one-line version that fitted the phone. */
+@media (max-width: 560px) {
+    .hero .hero-text p {
+        display: inline-block !important;
+        width: 0 !important;
+        max-width: none !important;
+        font-size: clamp(9px, 3.15vw, 12px) !important;
+        line-height: 1.4 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        clip-path: none !important;
+        animation: autoPriceSubtitleReveal 1.35s steps(53, end) .25s forwards !important;
+    }
+}
+
+/* Tablet */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero .hero-text p {
+        font-size: clamp(12px, 1.8vw, 15px) !important;
+        white-space: nowrap !important;
+        animation: autoPriceSubtitleReveal 2s steps(53, end) .3s forwards !important;
+    }
+}
+
+
+
+/* =========================================================
+   HERO SUBTITLE - TARGETED HTML SPAN TYPEWRITER
+   Matching index_subtitle_fixed.html
+   ========================================================= */
+
+.hero .hero-text p.hero-subtitle {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin-top: 12px !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    animation: none !important;
+    visibility: visible !important;
+}
+
+.hero .hero-text p.hero-subtitle .hero-subtitle-text {
+    display: inline-block !important;
+    width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: inset(0 100% 0 0);
+    animation: heroSubtitleSpanReveal 2.1s steps(49, end) .25s forwards !important;
+}
+
+@keyframes heroSubtitleSpanReveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Desktop: original large, single-line subtitle. */
+@media (min-width: 901px) {
+    .hero .hero-text p.hero-subtitle {
+        font-size: clamp(19px, 1.65vw, 25px) !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* Mobile: one line, smaller font so the complete sentence fits. */
+@media (max-width: 560px) {
+    .hero .hero-text p.hero-subtitle {
+        width: 100% !important;
+        font-size: clamp(9px, 3.15vw, 12px) !important;
+        line-height: 1.4 !important;
+    }
+
+    .hero .hero-text p.hero-subtitle .hero-subtitle-text {
+        animation-duration: 1.45s !important;
+        animation-delay: .2s !important;
+    }
+}
+
+/* Tablet */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero .hero-text p.hero-subtitle {
+        font-size: clamp(12px, 1.8vw, 15px) !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* HERO SUBTITLE - VISIBLE TYPEWRITER */
+
+.hero .hero-text .hero-subtitle {
+    display: block !important;
+    position: relative !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    height: auto !important;
+
+    color: #ffffff !important;
+    font-size: 24px !important;
+    line-height: 1.5 !important;
+
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    animation: subtitleReveal 2.5s steps(49, end) 0.3s both !important;
+}
+
+@keyframes subtitleReveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .hero .hero-text .hero-subtitle {
+        font-size: 11px !important;
+        animation-duration: 1.5s !important;
+    }
+}
+
+
+
+/* =========================================================
+   FINAL TARGETED FIX: HERO SUBTITLE TYPEWRITER
+   Only overrides the hero subtitle; all existing styles remain.
+   ========================================================= */
+
+.hero .hero-text > p {
+    display: inline-block !important;
+    width: max-content !important;
+    max-width: none !important;
+    height: auto !important;
+    margin-top: 12px !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: inset(0 100% 0 0) !important;
+    animation: autoPriceHeroSubtitleTyping 2.5s steps(49, end) .3s both !important;
+}
+
+@keyframes autoPriceHeroSubtitleTyping {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Desktop */
+@media (min-width: 901px) {
+    .hero .hero-text > p {
+        font-size: clamp(19px, 1.65vw, 25px) !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* Tablet */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero .hero-text > p {
+        font-size: clamp(12px, 1.8vw, 15px) !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .hero .hero-text > p {
+        font-size: clamp(9px, 3.15vw, 12px) !important;
+        line-height: 1.4 !important;
+        animation-duration: 1.5s !important;
+    }
+}
+
+
+/* FINAL HERO SUBTITLE FIX
+   The HTML subtitle uses .hero-subtitle-text.
+   This rule overrides the older conflicting paragraph animations only. */
+
+.hero .hero-text > p.hero-subtitle {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin-top: 12px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
+.hero .hero-text > p.hero-subtitle .hero-subtitle-text {
+    display: inline-block !important;
+    width: max-content !important;
+    max-width: none !important;
+    color: #ffffff !important;
+    font-size: clamp(19px, 1.65vw, 25px) !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: inset(0 100% 0 0);
+    animation: heroSubtitleFinalReveal 2.4s steps(49, end) .25s forwards !important;
+}
+
+@keyframes heroSubtitleFinalReveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero .hero-text > p.hero-subtitle .hero-subtitle-text {
+        font-size: clamp(12px, 1.8vw, 15px) !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero .hero-text > p.hero-subtitle .hero-subtitle-text {
+        font-size: clamp(9px, 3.15vw, 12px) !important;
+        animation-duration: 1.5s !important;
+        animation-delay: .2s !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero .hero-text > p.hero-subtitle .hero-subtitle-text {
+        animation: none !important;
+        clip-path: none !important;
+    }
+}
+
+/* PREDICTED PRICE - DESKTOP WIDTH FIX */
+
+/* PREDICTED PRICE - DESKTOP SPACING FIX */
+@media (min-width: 901px) {
+    .result > .price-card {
+        width: 74% !important;
+        max-width: 90% !important;
+        min-width: 0 !important;
+        justify-self: center !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Shift Estimated Range vertical divider left */
+@media (min-width: 901px) {
+    .result > .range-metric {
+        position: relative;
+        border-left: none !important;
+    }
+
+    .result > .range-metric::before {
+        content: "";
+        position: absolute;
+        left: -12px;
+        top: 9px;
+        bottom: 9px;
+        width: 1px;
+        background: #444;
+    }
+}
+
+/* ESTIMATED RANGE - CYAN PREMIUM BOX */
+
+.result > .range-metric {
+    border: 1px solid rgba(45, 190, 255, 0.65) !important;
+    border-radius: 12px !important;
+
+    background: linear-gradient(
+        145deg,
+        rgba(10, 43, 68, 0.55),
+        rgba(5, 12, 24, 0.85)
+    ) !important;
+
+    padding: 20px 12px !important;
+    box-shadow: 0 0 16px rgba(45, 190, 255, 0.10);
+
+    box-sizing: border-box !important;
+    position: relative;
+}
+
+/* Remove old vertical divider */
+.result > .range-metric::before {
+    display: none !important;
+}
+
+/* Chart icon color */
+.result > .range-metric .metric-icon {
+    color: #35c5ff !important;
+}
+
+/* Estimated Range heading */
+.result > .range-metric label {
+    color: #d9f3ff !important;
+}
+
+/* Range value */
+.result > .range-metric .mid {
+    color: #ffffff !important;
+}
+
+
+/* =========================================
+   AUTOPRICE AI - UNIFIED VALUATION BOXES
+========================================= */
+
+/* Main result layout - Desktop */
+@media (min-width: 901px) {
+
+    .result {
+        grid-template-columns:
+            1.45fr
+            1.65fr
+            1.35fr
+            1.05fr
+            1.25fr
+            1.45fr !important;
+
+        gap: 12px !important;
+        align-items: stretch !important;
+        padding: 18px !important;
+    }
+
+    .result > div {
+        border-left: none !important;
+        min-width: 0 !important;
+        padding: 16px 12px !important;
+    }
+
+    .result > .intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 8px !important;
+    }
+
+    .result > .price-card,
+    .result > .metric {
+        min-height: 155px !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+        border-radius: 13px !important;
+    }
+
+    .result > .price-card {
+        transform: none !important;
+    }
+
+    .result > .price-card > * {
+        transform: none !important;
+    }
+}
+
+
+/* Common blue box design */
+.result > .price-card,
+.result > .metric {
+    background: linear-gradient(
+        145deg,
+        #101f32 0%,
+        #0a1525 55%,
+        #070e19 100%
+    ) !important;
+
+    border: 1px solid rgba(45, 190, 255, 0.48) !important;
+
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 0 14px rgba(45, 190, 255, 0.07),
+        inset 0 0 18px rgba(45, 190, 255, 0.035) !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* Predicted Price */
+.result > .price-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.result > .price-card::before {
+    pointer-events: none;
+}
+
+.result .price-card .big {
+    color: #ffffff !important;
+}
+
+.result .price-card label,
+.result .price-card .price-caption {
+    color: #e1f3ff !important;
+}
+
+
+/* All metric icons */
+.result > .metric .metric-icon {
+    color: #35c5ff !important;
+
+    filter: drop-shadow(
+        0 0 6px rgba(45, 190, 255, 0.22)
+    ) !important;
+}
+
+
+/* Metric headings */
+.result > .metric label {
+    color: #d9efff !important;
+}
+
+
+/* Metric values */
+.result > .metric strong,
+.result > .metric .mid {
+    color: #ffffff !important;
+}
+
+
+/* Fairness status keeps its original status colors */
+.result > .fairness-details .pill.above {
+    color: #ff626a !important;
+    border-color: #e52d38 !important;
+}
+
+.result > .fairness-details .pill.fair {
+    color: #51d99b !important;
+    border-color: #24885d !important;
+}
+
+.result > .fairness-details .pill.below {
+    color: #65baff !important;
+    border-color: #2878ad !important;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE BOX ALIGNMENT
+========================================= */
+
+@media (max-width: 900px) {
+
+    .result {
+        gap: 10px !important;
+        align-items: stretch !important;
+    }
+
+    .result > .price-card,
+    .result > .metric {
+        border-radius: 12px !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .result > .price-card {
+        transform: none !important;
+    }
+
+    .result > .price-card > * {
+        transform: none !important;
+    }
+
+    .result > .metric {
+        border: 1px solid rgba(45, 190, 255, 0.48) !important;
+        background: linear-gradient(
+            145deg,
+            #101f32,
+            #080f1b
+        ) !important;
+    }
+}
+
+
+/* Small mobile spacing */
+@media (max-width: 560px) {
+
+    .result {
+        gap: 9px !important;
+    }
+
+    .result > .price-card {
+        margin: 5px 0 !important;
+    }
+
+    .result > .metric {
+        padding: 13px 7px !important;
+        min-height: 110px !important;
+    }
+}
+
+
+/* =========================================
+   FINAL VALUATION FIX
+   Predicted Price = RED
+   Other 4 metrics = BLUE
+========================================= */
+
+/* Restore Predicted Price original red theme */
+.result > .price-card {
+    background: linear-gradient(
+        130deg,
+        #3e070a,
+        #a80b13 48%,
+        #450609
+    ) !important;
+
+    border: 1px solid #ff313a !important;
+
+    box-shadow:
+        0 0 18px rgba(237, 16, 27, .23),
+        inset 0 0 20px rgba(255, 30, 30, .1) !important;
+
+    transform: none !important;
+    border-radius: 12px !important;
+}
+
+.result > .price-card > * {
+    transform: none !important;
+}
+
+.result > .price-card label,
+.result > .price-card .big,
+.result > .price-card .price-caption {
+    color: #ffffff !important;
+}
+
+
+/* Blue theme for the remaining four cards */
+.result > .metric {
+    background: linear-gradient(
+        145deg,
+        #101f32,
+        #0a1525 55%,
+        #070e19
+    ) !important;
+
+    border: 1px solid rgba(45, 190, 255, .48) !important;
+
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 0 14px rgba(45, 190, 255, .07),
+        inset 0 0 18px rgba(45, 190, 255, .035) !important;
+}
+
+.result > .metric .metric-icon {
+    color: #35c5ff !important;
+}
+
+.result > .metric label,
+.result > .metric strong,
+.result > .metric .mid {
+    color: #ffffff !important;
+}
+
+
+/* Keep fairness status colors unchanged */
+.result .pill.above {
+    color: #ff555d !important;
+    border-color: #d81720 !important;
+}
+
+.result .pill.fair {
+    color: #51d99b !important;
+    border-color: #24885d !important;
+}
+
+.result .pill.below {
+    color: #65baff !important;
+    border-color: #2878ad !important;
+}
+
+
+/* Desktop: balanced six-column alignment */
+@media (min-width: 1201px) {
+
+    .result {
+        grid-template-columns:
+            1.15fr
+            1.35fr
+            1.20fr
+            1fr
+            1.20fr
+            1.20fr !important;
+
+        gap: 12px !important;
+        padding: 16px !important;
+        align-items: stretch !important;
+    }
+
+    .result > div {
+        min-width: 0 !important;
+        min-height: 155px !important;
+        height: 100% !important;
+        padding: 15px 12px !important;
+        border-left: none !important;
+        box-sizing: border-box !important;
+    }
+
+    .result > .intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 8px !important;
+    }
+
+    .result > .price-card,
+    .result > .metric {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .result > .price-card {
+        align-items: flex-start;
+        text-align: left;
+        padding: 15px 20px !important;
+    }
+
+    .result .range-metric .mid {
+        white-space: nowrap;
+        font-size: clamp(14px, 1.15vw, 20px);
+    }
+
+    .result > .metric .metric-icon {
+        margin-bottom: 9px;
+    }
+}
+
+
+/* ESTIMATED RANGE - DESKTOP WIDTH AND ALIGNMENT FIX */
+
+@media (min-width: 1201px) {
+
+    /* Give Estimated Range more horizontal space */
+    .result {
+        grid-template-columns:
+            1.10fr
+            1.25fr
+            1.55fr
+            1fr
+            1.15fr
+            1.15fr !important;
+    }
+
+    /* Keep range box height and content aligned */
+    .result > .range-metric {
+        min-width: 0 !important;
+        min-height: 155px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 15px 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Prevent value from moving to another line */
+    .result > .range-metric #range {
+        white-space: nowrap !important;
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        font-size: clamp(15px, 1.05vw, 20px) !important;
+        line-height: 1.4 !important;
+        margin-top: 12px !important;
+    }
+}
+
+/* HERO SUBTITLE - LAPTOP ONLY */
+/* HERO SUBTITLE - DESKTOP FONT SIZE FIX */
+@media (min-width: 768px) {
+
+    .hero .hero-text p.hero-subtitle,
+    .hero .hero-text p.hero-subtitle span.hero-subtitle-text {
+        font-size: 18px !important;
+        line-height: 1.5 !important;
+    }
+
+}
+
+
+/* MOBILE: SLIGHT LEFT ADJUSTMENT */
+/* MOBILE: CENTER AUTOPRICE AI TEXT ONLY */
+@media (max-width: 600px) {
+    .nav .logo {
+        transform: translateX(-20px) !important;
+    }
+
+    .nav .logo > span {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        white-space: nowrap !important;
+        width: max-content !important;
+    }
+
+}
+
+/* MOBILE: LOGO ABOVE AUTOPRICE AI TEXT */
+@media (max-width: 600px) {
+
+    .nav .logo {
+        position: relative !important;
+        left: auto !important;
+        transform: none !important;
+        margin: 0 auto !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: max-content !important;
+        gap: 2px !important;
+    }
+
+    .nav .logo > svg,
+    .nav .logo > img {
+        position: static !important;
+        transform: none !important;
+        width: 85px !important;
+        height: 25px !important;
+        object-fit: contain !important;
+    }
+
+    .nav .logo > span {
+        position: static !important;
+        transform: none !important;
+        width: auto !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* MOBILE: REDUCE LOGO AND BRAND TEXT GAP */
+@media (max-width: 600px) {
+    .nav .logo {
+        gap: 0 !important;
+    }
+
+    .nav .logo > svg,
+    .nav .logo > img {
+        margin-bottom: -3px !important;
+    }
+}
+
+
+/* MOBILE: CONDITION SCORE FULL WIDTH */
+@media screen and (max-width: 600px) {
+
+    /* Condition Score is the 5th direct child of #result */
+    #result > .metric:nth-child(5) {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Price Fairness full width */
+    #result > .fairness-details {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+}
+

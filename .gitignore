@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+used_car_env/
+.venv/
+venv/
+.env
+.vscode/

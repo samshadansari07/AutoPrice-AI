@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="AI-powered used car valuation and price analysis.">
+
+    <title>AutoPrice AI | Used Car Price Prediction</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Colorful Logo Animation -->
+    <style>
+        .logo .brand-mark {
+            overflow: visible;
+        }
+
+        .logo .logo-glow-strokes path {
+            stroke-dasharray: 16 84;
+            stroke-dashoffset: 100;
+            opacity: 0;
+            animation: logoLightSweep 5s ease-in-out infinite;
+        }
+
+        .logo .logo-glow-strokes path:nth-child(2) {
+            animation-delay: 0.12s;
+        }
+
+        .logo .logo-glow-strokes path:nth-child(3) {
+            animation-delay: 0.24s;
+        }
+
+        @keyframes logoLightSweep {
+            0%, 8% {
+                stroke-dashoffset: 100;
+                opacity: 0;
+            }
+
+            18% {
+                opacity: 0.95;
+            }
+
+            72% {
+                opacity: 0.85;
+            }
+
+            92%, 100% {
+                stroke-dashoffset: -100;
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .logo .logo-glow-strokes path {
+                animation: none;
+                opacity: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="nav" id="navbar">
+
+        <a class="logo" href="#home">
+
+            <!-- Colorful Animated Logo -->
+            <svg class="brand-mark" viewBox="0 0 100 36" aria-hidden="true">
+
+                <defs>
+
+                    <linearGradient id="brandLogoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ff4b35"/>
+                        <stop offset="48%" stop-color="#e83cff"/>
+                        <stop offset="100%" stop-color="#16baff"/>
+                    </linearGradient>
+
+                    <filter id="brandLogoGlow" x="-40%" y="-100%" width="180%" height="300%">
+                        <feGaussianBlur stdDeviation="1.8" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+
+                </defs>
+
+                <!-- Permanent Gradient Logo -->
+                <g class="logo-strokes"
+                   fill="none"
+                   stroke="url(#brandLogoGradient)"
+                   stroke-width="2.1"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+                    <path d="M8 24 C35 -2 70 2 96 14" pathLength="100"/>
+                    <path d="M2 32 C20 12 45 18 70 20" pathLength="100"/>
+                    <path d="M14 30 C29 25 44 26 58 27" pathLength="100"/>
+
+                </g>
+
+                <!-- Animated Glowing Light -->
+                <g class="logo-glow-strokes"
+                   fill="none"
+                   stroke="#ffffff"
+                   stroke-width="2.5"
+                   stroke-linecap="round"
+                   filter="url(#brandLogoGlow)">
+
+                    <path d="M8 24 C35 -2 70 2 96 14" pathLength="100"/>
+                    <path d="M2 32 C20 12 45 18 70 20" pathLength="100"/>
+                    <path d="M14 30 C29 25 44 26 58 27" pathLength="100"/>
+
+                </g>
+
+            </svg>
+
+            <span>AutoPrice <b>AI</b></span>
+
+        </a>
+
+        <span class="tagline">
+            USED CAR <strong>PRICE</strong> PREDICTION
+        </span>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#how">How It Works</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-text">
+
+                <i class="dash"></i>
+
+                <h1 class="hero-title">
+                    Know What Your<br>
+                    <span>Car Is Worth.</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    <span class="hero-subtitle-text">AI-powered used car valuation and price analysis.</span>
+                </p>
+
+            </div>
+
+            <!-- Decorative Car Image -->
+            <div class="hero-visual">
+
+                <div class="hero-light"></div>
+
+                <div class="car-motion">
+
+                    <img
+                        src="images/hero_car.png"
+                        alt="Luxury red car"
+                        class="hero-car"
+                        id="hero-car"
+                    >
+
+                </div>
+
+                <div class="car-reflection"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= VEHICLE DETAILS ================= -->
+
+        <section class="card" id="vehicle-details">
+
+            <div class="head vehicle-details-head">
+
+                <div class="section-heading vehicle-details-heading">
+                    <h2>Vehicle Details</h2>
+                </div>
+
+                <p>
+                    Tell us about your car to get an accurate AI-powered market valuation.
+                </p>
+
+            </div>
+
+            <form id="form">
+
+                <!-- JavaScript dynamically generates all input fields -->
+                <div class="grid" id="fields"></div>
+
+                <div class="form-actions">
+
+                    <button type="submit" id="submit">
+
+                        <span class="button-text">Estimate Car Value</span>
+
+                        <span class="button-arrow">&rarr;</span>
+
+                    </button>
+
+                </div>
+
+                <p class="error" id="error" role="alert"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= VALUATION RESULT ================= -->
+
+        <section class="result" id="result" aria-live="polite">
+
+            <!-- Result Introduction -->
+            <div class="intro">
+
+                <div class="section-heading">
+                    <h2>Your Valuation</h2>
+                </div>
+
+                <p>
+                    Market-aligned estimate based on machine learning.
+                </p>
+
+            </div>
+
+
+            <!-- Predicted Price -->
+            <div class="price-card">
+
+                <div class="price-card-top">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M20.6 13.4 11 3.8H4v7l9.6 9.6a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8ZM7.5 8.5h.01"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                    </svg>
+
+                    <label>Predicted Price</label>
+
+                </div>
+
+                <strong class="big" id="price">—</strong>
+
+                <span class="price-caption">AI Estimated Market Value</span>
+
+            </div>
+
+
+            <!-- Estimated Range -->
+            <div class="metric range-metric">
+
+                <div class="metric-icon" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19V9M10 19V5M16 19V12M22 19V2"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"/>
+                    </svg>
+
+                </div>
+
+                <label>Estimated Range</label>
+
+                <strong class="mid" id="range">—</strong>
+
+            </div>
+
+
+            <!-- Wear Index -->
+            <div class="metric">
+
+                <div class="metric-icon" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M3 16a9 9 0 1 1 18 0M12 12l5-5M5 19h14"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                    </svg>
+
+                </div>
+
+                <label>Wear Index</label>
+
+                <strong id="wear">—</strong>
+
+            </div>
+
+
+            <!-- Condition Score -->
+            <div class="metric">
+
+                <div class="metric-icon" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle cx="12" cy="8" r="6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"/>
+
+                        <path d="m8 13-2 9 6-3 6 3-2-9"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linejoin="round"/>
+
+                    </svg>
+
+                </div>
+
+                <label>Condition Score</label>
+
+                <strong>
+                    <span id="score">—</span>
+                    <small>/ 100</small>
+                </strong>
+
+            </div>
+
+
+            <!-- Price Fairness -->
+            <div class="metric fairness-details">
+
+                <div class="metric-icon" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path
+                            d="M12 2 20 5v6c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V5l8-3Z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linejoin="round"/>
+
+                        <path
+                            d="m9 12 2 2 4-4"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+
+                    </svg>
+
+                </div>
+
+                <label>Price Fairness</label>
+
+                <span class="pill" id="fair">—</span>
+
+                <p class="difference-text">
+                    Price Difference:
+                    <strong id="price-difference">—</strong>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <p class="demo" id="demo" hidden>
+            Demo mode: these numbers come from a sample formula,
+            not a trained model.
+        </p>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="info" id="how">
+
+            <div class="info-heading">
+                <h2>How It Works</h2>
+            </div>
+
+            <p class="info-subtitle">
+                Get your car's estimated market value in three simple steps.
+            </p>
+
+            <ol class="steps">
+
+                <li>
+                    <span class="step-number">01</span>
+                    <b>Enter Details</b>
+                    <p>
+                        Fill in your car's information and asking price.
+                    </p>
+                </li>
+
+                <li>
+                    <span class="step-number">02</span>
+                    <b>AI Analysis</b>
+                    <p>
+                        Our machine learning model analyses your car details.
+                    </p>
+                </li>
+
+                <li>
+                    <span class="step-number">03</span>
+                    <b>Get Valuation</b>
+                    <p>
+                        Compare the estimated range and asking price.
+                    </p>
+                </li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section class="info about-section" id="about">
+
+            <div class="info-heading">
+                <h2>About AutoPrice AI</h2>
+            </div>
+
+            <p>
+                AutoPrice AI helps buyers and sellers get a reference price
+                for used cars using machine learning. Estimates are
+                indicative; inspect the car and compare real listings
+                before making a decision.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <a class="footer-logo" href="#home">
+            AutoPrice <b>AI</b>
+        </a>
+
+        <p>
+            AI-powered used car valuation.
+        </p>
+
+        <span>
+            &copy; <span id="current-year">2026</span> AutoPrice AI.
+            All rights reserved.
+        </span>
+
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
