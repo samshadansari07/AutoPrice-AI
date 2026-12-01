@@ -504,12 +504,6 @@ Displays the estimated vehicle price, estimated price range, wear index, conditi
 
 ![Prediction Results](screenshots/prediction-results.png)
 
-### 4. API Documentation
-
-Interactive Swagger UI documentation for exploring and testing the backend API.
-
-![Swagger API Documentation](screenshots/api-documentation.png)
-
 ---
 
 ## 🔮 Future Improvements
