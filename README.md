@@ -285,11 +285,33 @@ The backend is developed using FastAPI.
 
 ### API Testing
 
-The prediction endpoint can be tested using the interactive Swagger interface.
 
-**[Open AutoPrice AI Swagger Documentation](https://autoprice-ai-backend.onrender.com/docs)**
+## 🧪 API Testing
 
----
+The FastAPI backend was tested using Swagger UI with real vehicle specifications.
+
+**Endpoint:** `POST /predict`
+
+**Testing Environment:** FastAPI Swagger UI
+
+### 1. API Request
+
+The following JSON payload was submitted to the prediction endpoint.
+
+![API Request](screenshots/api-request.png)
+
+### 2. Successful API Response
+
+The API successfully returned a `200 OK` response containing the predicted price and vehicle analysis.
+
+![API Response](screenshots/api-response.png)
+
+### 3. API Response Documentation
+
+The API also provides structured response documentation, including successful responses and validation errors.
+
+![API Response Schema](screenshots/api-response-schema.png)
+
 
 ## 📁 Project Structure
 
