@@ -510,12 +510,6 @@ Interactive Swagger UI documentation for exploring and testing the backend API.
 
 ![Swagger API Documentation](screenshots/api-documentation.png)
 
-### 5. API Testing
-
-Screenshot of the API testing process.
-
-![API Testing](screenshots/api-testing.png)
-
 ---
 
 ## 🔮 Future Improvements
